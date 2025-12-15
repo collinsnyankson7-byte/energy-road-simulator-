@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Energy Road AI - Ghana</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #3a75c4);
+      color: white;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e74c3c;
+    }
+    h1 {
+      font-size: 2.4em;
+      color: #f1c40f;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 1.2em;
+      color: #bdc3c7;
+    }
+    .road-visual {
+      background: #2c3e50;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      margin: 25px 0;
+      font-size: 32px;
+      letter-spacing: 10px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: rgba(231, 76, 60, 0.3);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 120px;
+      margin: 10px;
+    }
+    .stat-value {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #f1c40f;
+    }
+    .stat-label {
+      font-size: 0.9em;
+      color: #ecf0f1;
+    }
+    .controls {
+      text-align: center;
+      margin: 25px 0;
+    }
+    button {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1em;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    button:hover {
+      background: #c0392b;
+      transform: scale(1.05);
+    }
+    .insight {
+      background: rgba(46, 204, 113, 0.2);
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+      border-left: 4px solid #2ecc71;
+    }
+    .insight h3 {
+      color: #2ecc71;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #bdc3c7;
+      font-size: 0.9em;
+    }
+    .flag { font-size: 1.5em; }
+    
+    @media (max-width: 600px) {
+      .container { padding: 15px; }
+      h1 { font-size: 1.8em; }
+      .road-visual { font-size: 24px; letter-spacing: 5px; }
+      .stat-box { min-width: 100px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛣️ ENERGY ROAD AI</h1>
+      <p class="subtitle">Powering Ghana's future, one car at a time <span class="flag">🇬🇭</span></p>
+    </header>
+
+    <div class="road-visual" id="roadVisual">🚗 🚕 🚙</div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-value" id="carCount">3</div>
+        <div class="stat-label">Cars Passed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="energyGen">7.5</div>
+        <div class="stat-label">kWh Generated</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="homesPowered">0.3</div>
+        <div class="stat-label">Homes Powered</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="simulateTraffic()">Simulate 10 Cars</button>
+    </div>
+
+    <div class="insight">
+      <h3>💡 Ghana Impact Insight</h3>
+      <p>Every 100 cars on Accra's roads could generate 250 kWh — enough to power 10 Ghanaian homes for a day. Imagine this on all major highways!</p>
+    </div>
+
+    <footer>
+      Built by Collins for Ghana's clean energy future • 
+      Inspired by Adomi Bridge & Accra traffic
+    </footer>
+  </div>
+
+  <script>
+    // Energy Road AI Simulator - Ghana
+    let carsPassed = 3;
+    let energyGenerated = 7.5; // kWh
+    const ENERGY_PER_CAR = 2.5; // kWh per car
+    const HOMES_PER_KWH = 0.04; // 1 kWh powers 0.04 homes for a day
+
+    function updateDisplay() {
+      document.getElementById('carCount').textContent = carsPassed;
+      document.getElementById('energyGen').textContent = energyGenerated.toFixed(1);
+      document.getElementById('homesPowered').textContent = (energyGenerated * HOMES_PER_KWH).toFixed(1);
+      
+      // Update road visual (max 20 cars for readability)
+      const carCount = Math.min(carsPassed, 20);
+      const cars = "🚗 ".repeat(Math.floor(carCount / 2)) + "🚕 ".repeat(Math.ceil(carCount / 2));
+      document.getElementById('roadVisual').textContent = cars;
+    }
+
+    function simulateTraffic() {
+      carsPassed += 10;
+      energyGenerated += 10 * ENERGY_PER_CAR;
+      updateDisplay();
+      
+      // Add Ghanaian motivation
+      if (carsPassed >= 50) {
+        alert("🌟 50 cars! That's enough to power 5 Ghanaian homes for a day!");
+      }
+    }
+
+    // Initialize
+    updateDisplay();
+  </script>
+</body>
+</html>
